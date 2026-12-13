@@ -25,3 +25,11 @@ When running `setup.sh`, the script automatically performs the following steps:
 2. Make the script executable:
    ```bash
    chmod +x setup.sh
+
+## Screenshots
+
+### Nginx Status Page in Browser
+![Nginx Status Page](nginx-status.png)
+
+### Nginx and Zabbix Agent Service Status
+![Service Status](services-status.png)
