@@ -1,35 +1,25 @@
-# Linux Web Server & Monitoring Automation (Bash)
+# Debian 12 Server & Zabbix Monitoring Automation (`v2.0.0`)
 
-This is a custom Bash script I built and tested in my local VMware home lab running Debian 12. My main goal with this project was to refresh and practice the Linux system administration skills I learned in technical high school, while automating a standard server setup workflow.
+Automated Bash provisioning script for **Debian 12 (Bookworm)** that deploys a hardened web and monitoring stack from a clean base installation.
 
-## What Does the Script Do?
+## Overview
 
-When running `setup.sh`, the script automatically performs the following steps:
-1. Updates the package lists (`apt update`).
-2. Installs the **Nginx** web server and the **Zabbix Agent** monitoring client.
-3. Enables and starts both services using `systemctl`.
-4. Grabs the virtual machine's current **hostname** and **IP address**, then generates a custom dynamic `index.html` status page for Nginx.
-5. Configures the basic Zabbix Agent settings (`/etc/zabbix/zabbix_agentd.conf`) and restarts the service.
-6. Outputs the live service status of both Nginx and Zabbix Agent at the end so everything can be verified right away.
+Version `2.0.0` upgrades the initial Nginx deployment into a complete, firewall-protected monitoring server:
 
-## Environment & Tools Used
+- **UFW Firewall Hardening:** Default deny incoming, allow outgoing, explicitly permitting only SSH (`22/tcp`), HTTP status page (`80/tcp`), and Zabbix Web UI (`8080/tcp`).
+- **MariaDB Database:** Automated creation of the `zabbix` database (`utf8mb4` character set), dedicated user privileges, and Zabbix 6.0 SQL schema import.
+- **Zabbix 6.0 LTS Stack:** Installs and configures `zabbix-server-mysql`, `zabbix-agent`, `zabbix-frontend-php`, and `php8.2-fpm`.
+- **Dual-Port Nginx Setup:**
+  - **Port `80`:** Custom dark-themed HTML server status page displaying hostname, IP address, firewall status, and quick link to Zabbix.
+  - **Port `8080`:** Zabbix Web Frontend configured via `/etc/nginx/conf.d/zabbix.conf`.
 
-* **Virtualization:** VMware
-* **Operating System:** Debian 12 (Bookworm)
-* **Scripting & Utilities:** Bash, `apt`, `systemctl`, `sed`
-* **Services:** Nginx, Zabbix Agent 6.0
+## Repository Structure
 
-## How to Run
+- `setup-v2.sh` — Full v2.0 automation script (UFW, MariaDB, Zabbix 6.0 Server + Agent + Web UI, Nginx).
+- `setup.sh` — Initial v1.0 Nginx status page deployment script.
 
-1. Download or copy `setup.sh` onto your Linux machine.
-2. Make the script executable:
+## Quick Start (v2.0)
+
+1. Copy `setup-v2.sh` to your Debian 12 server:
    ```bash
-   chmod +x setup.sh
-
-## Screenshots
-
-### Nginx Status Page in Browser
-![Nginx Status Page](nginx-status.png)
-
-### Nginx and Zabbix Agent Service Status
-![Service Status](services-status.png)
+   scp setup-v2.sh user@<SERVER_IP>:~/
