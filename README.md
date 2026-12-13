@@ -23,3 +23,14 @@ Version `2.0.0` upgrades the initial Nginx deployment into a complete, firewall-
 1. Copy `setup-v2.sh` to your Debian 12 server:
    ```bash
    scp setup-v2.sh user@<SERVER_IP>:~/
+
+### Screenshots (v2.0.0)
+
+**1. Automated Deployment, UFW Rules & Service Health**
+![v2.0 Deployment & Service Health](v2-deployment-terminal.png)
+
+**2. Nginx Server Status Page (Port 80)**
+![v2.0 Nginx Status Page](v2-status-page.png)
+
+**3. Zabbix 6.0 Monitoring Dashboard (Port 8080)**
+![Zabbix 6.0 Dashboard](v2-zabbix-dashboard.png)
